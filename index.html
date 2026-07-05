@@ -4,41 +4,73 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Pizza Paradise Bot</title>
+    <!-- Import a modern, clean font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f9;
+            font-family: 'Poppins', sans-serif;
+            /* Overlay a dark tint on top of a beautiful pizza background image */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2070') no-repeat center center fixed;
+            background-size: cover;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
+            min-height: 100vh;
+            color: #fff;
         }
         .container {
             text-align: center;
-            background: white;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px); /* Modern glassmorphism effect */
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 500px;
+            width: 90%;
         }
         h1 {
             color: #ff4500;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         }
         p {
-            color: #555;
+            color: #f0f0f0;
             font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .hint {
+            display: inline-block;
+            font-size: 0.9rem;
+            background: #ff4500;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
         }
     </style>
 </head>
 <body>
-
     <div class="container">
-        <h1>Welcome to Pizza Paradise! 🍕</h1>
-        <p>Chat with my AI assistant on the bottom right to place your order.</p>
+        <h1>Pizza Paradise! 🍕</h1>
+        <p>Craving something delicious? Skip the line and build your perfect pie instantly.</p>
+        <div class="hint">👉 Tap the chat icon below to order!</div>
     </div>
 
+    <!-- Your Voiceflow Widget -->
     <script type="text/javascript">
       (function(d, t) {
           var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
@@ -46,12 +78,11 @@
             window.voiceflow.chat.load({
               verify: { projectID: '6a2426ab5712006dd6ef3137' },
               url: 'https://general-runtime.voiceflow.com',
-              voice: { url: "https://runtime-api.voiceflow.com" }
+              versionID: 'production'
             });
           }
           v.src = "https://cdn.voiceflow.com/widget-next/bundle.mjs"; v.type = "text/javascript"; s.parentNode.insertBefore(v, s);
       })(document, 'script');
     </script>
-
 </body>
 </html>
